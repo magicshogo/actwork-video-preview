@@ -25,11 +25,12 @@
     video.removeAttribute("controls");
     player.classList.add("is-ready");
 
-    const storedRate = Number(window.localStorage?.getItem("act-work-video-rate"));
-    if ([0.75, 1, 1.25, 1.5, 1.75, 2].includes(storedRate)) {
-      video.playbackRate = storedRate;
-      if (speed) speed.value = String(storedRate);
-    }
+    video.defaultPlaybackRate = 1;
+    video.playbackRate = 1;
+    if (speed) speed.value = "1";
+    const defaultCaptionTrack = video.textTracks && video.textTracks[0];
+    if (defaultCaptionTrack) defaultCaptionTrack.mode = "disabled";
+    captionButton?.setAttribute("aria-pressed", "false");
 
     const updatePlayState = () => {
       const isPlaying = !video.paused && !video.ended;
@@ -105,7 +106,6 @@
     speed?.addEventListener("change", () => {
       const rate = Number(speed.value);
       video.playbackRate = rate;
-      try { window.localStorage?.setItem("act-work-video-rate", String(rate)); } catch (error) {}
     });
 
     volume?.addEventListener("input", () => {
@@ -114,7 +114,11 @@
       if (muteButton) muteButton.textContent = video.muted ? "消音中" : "音声";
     });
 
-    video.addEventListener("loadedmetadata", updateTime);
+    video.addEventListener("loadedmetadata", () => {
+      const track = video.textTracks && video.textTracks[0];
+      if (track) track.mode = "disabled";
+      updateTime();
+    }, { once: true });
     video.addEventListener("durationchange", updateTime);
     video.addEventListener("timeupdate", updateTime);
     video.addEventListener("play", updatePlayState);
