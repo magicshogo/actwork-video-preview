@@ -17,7 +17,6 @@
     const duration = player.querySelector('[data-control="duration"]');
     const speed = player.querySelector('[data-control="speed"]');
     const volume = player.querySelector('[data-control="volume"]');
-    const captionButton = player.querySelector('[data-action="captions"]');
     const muteButton = player.querySelector('[data-action="mute"]');
     const chapterButtons = [...document.querySelectorAll("[data-video-chapter]")];
     if (!video || !progress) return;
@@ -28,10 +27,6 @@
     video.defaultPlaybackRate = 1;
     video.playbackRate = 1;
     if (speed) speed.value = "1";
-    const defaultCaptionTrack = video.textTracks && video.textTracks[0];
-    if (defaultCaptionTrack) defaultCaptionTrack.mode = "disabled";
-    captionButton?.setAttribute("aria-pressed", "false");
-
     const updatePlayState = () => {
       const isPlaying = !video.paused && !video.ended;
       player.classList.toggle("is-playing", isPlaying);
@@ -67,17 +62,34 @@
       else video.pause();
     };
 
-    const toggleCaptions = () => {
-      const track = video.textTracks && video.textTracks[0];
-      if (!track) return;
-      const show = track.mode !== "showing";
-      track.mode = show ? "showing" : "disabled";
-      captionButton?.setAttribute("aria-pressed", String(show));
-    };
-
     const toggleFullscreen = () => {
-      if (document.fullscreenElement) document.exitFullscreen?.();
-      else player.requestFullscreen?.();
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else document.webkitExitFullscreen?.();
+        return;
+      }
+
+      // iPhone Safari requires its video-specific fullscreen API to be called
+      // directly within the tap event. Prefer it before the standard API so
+      // the user gesture is not lost while waiting for a rejected promise.
+      if (typeof video.webkitEnterFullscreen === "function") {
+        try {
+          video.webkitEnterFullscreen();
+          return;
+        } catch (_) {
+          // Fall through to the standard element fullscreen APIs.
+        }
+      }
+
+      if (player.requestFullscreen) {
+        player.requestFullscreen().catch(() => {});
+        return;
+      }
+
+      if (player.webkitRequestFullscreen) {
+        player.webkitRequestFullscreen();
+        return;
+      }
     };
 
     player.addEventListener("click", event => {
@@ -89,7 +101,6 @@
         const next = video.currentTime + Number(button.dataset.seconds || 0);
         video.currentTime = Math.max(0, Math.min(video.duration || next, next));
       }
-      if (action === "captions") toggleCaptions();
       if (action === "mute") {
         video.muted = !video.muted;
         muteButton.textContent = video.muted ? "消音中" : "音声";
@@ -115,8 +126,6 @@
     });
 
     video.addEventListener("loadedmetadata", () => {
-      const track = video.textTracks && video.textTracks[0];
-      if (track) track.mode = "disabled";
       updateTime();
     }, { once: true });
     video.addEventListener("durationchange", updateTime);

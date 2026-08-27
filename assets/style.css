@@ -556,7 +556,6 @@
 .custom-video.is-playing .custom-video__play-mark{display:none}
 .custom-video.is-playing .custom-video__pause-mark{display:inline-block}
 .custom-video__time{min-width:96px;margin-left:6px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.03em;white-space:nowrap}
-.custom-video__caption[aria-pressed="true"]{color:var(--mizu);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .custom-video__speed select{min-height:34px;padding:3px 25px 3px 8px;color:var(--paper);background:#202a30;border:1px solid rgba(255,255,255,.28);border-radius:0;font-size:11px;cursor:pointer}
 .custom-video__volume{--video-progress:100%;width:72px}
 .custom-video__fullscreen{min-width:55px}
