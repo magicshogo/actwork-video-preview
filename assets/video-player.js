@@ -19,6 +19,7 @@
     const volume = player.querySelector('[data-control="volume"]');
     const captionButton = player.querySelector('[data-action="captions"]');
     const muteButton = player.querySelector('[data-action="mute"]');
+    const chapterButtons = [...document.querySelectorAll("[data-video-chapter]")];
     if (!video || !progress) return;
 
     video.removeAttribute("controls");
@@ -46,6 +47,18 @@
       if (currentTime) currentTime.textContent = formatTime(video.currentTime);
       if (duration && max) duration.textContent = formatTime(max);
       progress.setAttribute("aria-valuetext", `${formatTime(video.currentTime)} / ${formatTime(max)}`);
+
+      if (chapterButtons.length) {
+        const activeChapter = chapterButtons.reduce((active, button) => {
+          return Number(button.dataset.videoSeek || 0) <= video.currentTime ? button : active;
+        }, chapterButtons[0]);
+        chapterButtons.forEach(button => {
+          const isActive = button === activeChapter;
+          button.classList.toggle("is-active", isActive);
+          if (isActive) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        });
+      }
     };
 
     const togglePlay = () => {

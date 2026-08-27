@@ -563,6 +563,21 @@
 .episode-video-under{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:15px;color:var(--usuzumi);font-size:12px;letter-spacing:.04em}
 .episode-video-under button{padding:4px 0;color:var(--ao-deep);background:transparent;border:0;border-bottom:1px solid currentColor;font-size:12px;letter-spacing:.04em}
 .episode-video-under button span{margin-left:10px;font-variant-numeric:tabular-nums}
+.episode-chapters{padding:clamp(68px,8vw,104px) 24px;background:var(--obi-soft);border-top:1px solid var(--line)}
+.episode-chapters__inner{width:min(100%,900px);margin:0 auto}
+.episode-chapters__header{display:flex;justify-content:space-between;gap:32px;align-items:flex-end}
+.episode-chapters__header .episode-section__eyebrow{margin-bottom:13px}
+.episode-chapters__header h2{margin:0;font-family:"Shippori Mincho B1",serif;font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:.035em;line-height:1.5}
+.episode-chapters__header>p{margin:0 0 7px;color:var(--usuzumi);font-size:12px;letter-spacing:.035em;line-height:1.8}
+.episode-chapter-list{margin:clamp(34px,5vw,50px) 0 0;padding:0;list-style:none;border-top:1px solid rgba(31,31,31,.22)}
+.episode-chapter-list li{border-bottom:1px solid var(--line)}
+.episode-chapter-list button{display:grid;grid-template-columns:78px minmax(0,1fr);gap:22px;align-items:center;width:100%;min-height:68px;padding:17px 20px;color:var(--sumi);background:transparent;border:0;text-align:left;transition:background-color 160ms ease,box-shadow 160ms ease}
+.episode-chapter-list button:hover{background:rgba(255,255,255,.64)}
+.episode-chapter-list button:focus-visible{position:relative;z-index:1;outline:3px solid var(--focus);outline-offset:2px}
+.episode-chapter-list button.is-active{background:var(--mizu-soft);box-shadow:inset 3px 0 0 var(--ao-deep)}
+.episode-chapter-list__time{color:var(--ao-deep);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.episode-chapter-list__title{font-size:clamp(15px,1.4vw,17px);font-weight:500;letter-spacing:.025em;line-height:1.7}
+.episode-chapter-list button.is-active .episode-chapter-list__title{font-weight:700}
 .episode-section{padding:clamp(76px,9vw,118px) 24px;border-top:1px solid var(--line)}
 .episode-copy{width:min(100%,780px);margin:0 auto}
 .episode-section__eyebrow{margin-bottom:22px}
@@ -612,6 +627,11 @@
   .custom-video__control{padding-right:5px;padding-left:5px}
   .custom-video__speed select{padding-right:19px}
   .episode-video-under{align-items:flex-start;flex-direction:column;margin:15px 18px 0}
+  .episode-chapters{padding-right:20px;padding-left:20px}
+  .episode-chapters__header{align-items:flex-start;flex-direction:column;gap:14px}
+  .episode-chapters__header>p{margin-bottom:0}
+  .episode-chapter-list{margin-top:32px}
+  .episode-chapter-list button{grid-template-columns:58px minmax(0,1fr);gap:12px;min-height:64px;padding:15px 12px}
   .episode-section{padding-right:20px;padding-left:20px}
   .episode-copy>p:not(.episode-section__eyebrow):not(.episode-back){line-height:2.05}
   .topic-list{margin-top:40px}
@@ -619,5 +639,5 @@
   .episode-reflection{margin-right:0;margin-left:0;padding-right:20px;padding-left:20px}
 }
 @media(prefers-reduced-motion:reduce){
-  .video-card,.video-card__visual img,.video-card__link span,.episode-back a span,.custom-video__center-play{transition:none!important}
+  .video-card,.video-card__visual img,.video-card__link span,.episode-back a span,.custom-video__center-play,.episode-chapter-list button{transition:none!important}
 }
